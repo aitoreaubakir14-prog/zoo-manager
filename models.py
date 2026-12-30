@@ -8,4 +8,4 @@ class Animal:
         return f"{self._name} ({self._species}), жасы: {self._age}"
 
     def is_adult(self):
-        pass
+        return self._age >= 3
