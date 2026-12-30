@@ -6,3 +6,6 @@ class Animal:
 
     def __str__(self):
         return f"{self._name} ({self._species}), жасы: {self._age}"
+
+    def is_adult(self):
+        pass
