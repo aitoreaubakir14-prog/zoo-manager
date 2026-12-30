@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zoo Manager</title><link rel="stylesheet" href="/static/style.css">
+<main class="card">
+  <h1>🦁 Zoo Manager</h1>
+  <p>Жануарлар: {{ animals|length }} / {{ limit }} · <a href="/logout">Шығу</a></p>
+  <ul>{% for a in animals %}<li>{{ a }}</li>{% endfor %}</ul>
+  <form method="post">
+    <input name="name" placeholder="Аты" required>
+    <input name="species" placeholder="Түрі" required>
+    <input name="age" type="number" min="0" placeholder="Жасы" required>
+    <button>Қосу</button>
+  </form>
+</main>
