@@ -1,1 +1,0 @@
-MAX_ANIMALS = 25
