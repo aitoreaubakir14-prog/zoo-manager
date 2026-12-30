@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🦁 Zoo Manager</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e9f5ec;font-family:system-ui,sans-serif}
+.card{background:#fff;color:#222;padding:32px;border-radius:18px;width:min(85%,480px);box-shadow:0 10px 30px #0002}
+input,button{box-sizing:border-box;width:100%;padding:11px;margin:5px 0;border-radius:9px;border:1px solid #bbc;font:inherit}
+button{background:#2e7d4f;color:#fff;border:0;cursor:pointer}
+ul{list-style:none;padding:0}li{padding:10px;margin:6px 0;background:#e9f5ec;border-radius:9px}
+[hidden]{display:none}#err{color:#c0392b}
+</style>
+<main class="card">
+<h1>🦁 Zoo Manager</h1>
+<form id="login"><input id="u" placeholder="Логин (admin)" required><input id="p" type="password" placeholder="Пароль (1234)" required><button>Кіру</button><p id="err"></p></form>
+<section id="app" hidden><ul id="list"></ul><p id="info"></p>
+<form id="add"><input id="n" type="text" placeholder="Аты" required><input id="s" type="text" placeholder="Түрі" required><input id="a" type="number" placeholder="Жасы" required min="1"><button>Қосу</button></form><button id="out">Шығу</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const MAX=28;const items=[["Симба","Арыстан",5],["Марти","Зебра",2]];
+const text=x=>`${x[0]} (${x[1]}), жасы: ${x[2]}`;
+const info=()=>`Жануарлар: ${items.length} / ${MAX}`;
+function add(){if(items.length<MAX)items.push([$("n").value,$("s").value,+$("a").value])}
+function draw(){$("list").replaceChildren(...items.map(x=>{const li=document.createElement("li");li.textContent=text(x);return li}));$("info").textContent=info()}
+$("login").onsubmit=e=>{e.preventDefault();if($("u").value==="admin"&&$("p").value==="1234"){$("login").hidden=true;$("app").hidden=false;draw()}else $("err").textContent="Логин немесе пароль қате"};
+$("add").onsubmit=e=>{e.preventDefault();add();e.target.reset();draw()};
+$("out").onclick=()=>location.reload();
+</script></html>
